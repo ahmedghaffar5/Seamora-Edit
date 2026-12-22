@@ -1,0 +1,58 @@
+erDiagram
+  USER ||--o{ ADDRESS : saves
+  USER ||--o{ WISHLIST_ITEM : owns
+  USER ||--o{ ORDER : places
+  USER ||--o{ CART : owns
+  CART ||--|{ CART_ITEM : contains
+  PRODUCT ||--|{ PRODUCT_VARIANT : has
+  PRODUCT ||--|{ PRODUCT_IMAGE : has
+  PRODUCT }o--|| CATEGORY : belongs_to
+  PRODUCT }o--|| COLLECTION : belongs_to
+  PRODUCT_VARIANT ||--o{ CART_ITEM : selected_in
+  PRODUCT_VARIANT ||--o{ ORDER_ITEM : recorded_in
+  ORDER ||--|{ ORDER_ITEM : contains
+  ORDER ||--|| PAYMENT : has
+  ORDER ||--|| SHIPMENT : uses
+  COUPON ||--o{ ORDER : discounts
+
+  USER {
+    string id PK
+    string name
+    string email
+    enum role
+    string authMarker
+  }
+  ADDRESS {
+    string id PK
+    string userId FK
+    string name
+    string phone
+    string line1
+    string city
+    string province
+    string postalCode
+  }
+  PRODUCT {
+    string id PK
+    string name
+    string slug
+    string sku
+    string description
+    number price
+    enum status
+  }
+  PRODUCT_VARIANT {
+    string id PK
+    string productId FK
+    string sku
+    string color
+    string size
+    number inventory
+  }
+  PRODUCT_IMAGE {
+    string id derived
+    string productId FK
+    string src
+    string alt
+    boolean primary
+  }
