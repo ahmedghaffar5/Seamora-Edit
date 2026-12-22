@@ -1,0 +1,5 @@
+import { Header } from "@/components/shared/header";
+import { Footer } from "@/components/shared/footer";
+export default function FAQPage() {
+  return <div><Header /><main className="page-shell container-pad py-12"><h1 className="editorial text-5xl">Frequently Asked Questions</h1><div className="mt-8 max-w-3xl border-t border-[#E5DFD7]">{["How does delivery work?","How do I choose a size?","Is payment real?","Where is my data stored?"].map((question, index) => <details key={question} className="border-b border-[#E5DFD7] py-5"><summary className="cursor-pointer font-medium">{question}</summary><p className="mt-3 text-sm text-[#6B6560]">{["Standard and express delivery are simulated academic services.","Use the size guide on each product detail page; fits are intentionally relaxed.","No. Payment processing is clearly simulated and no card credentials are collected.","Data is persisted only in this browser using a versioned LocalStorage demonstration repository."][index]}</p></details>)}</div></main><Footer /></div>;
+}

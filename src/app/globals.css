@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+:root {
+  --warm-ivory: #f7f4ef;
+  --charcoal: #262421;
+  --mocha: #95785f;
+  --deep-mocha: #715740;
+  --border: #e5dfd7;
+  --muted: #6b6560;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--warm-ivory);
+  color: var(--charcoal);
+  font-family: "DM Sans", Arial, sans-serif;
+}
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--charcoal);
+  outline-offset: 3px;
+}
+.editorial { font-family: "Cormorant Garamond", Georgia, serif; }
+.admin-ui { font-family: "Geist", "DM Sans", Arial, sans-serif; }
+.page-shell { width: min(1440px, 100%); margin-inline: auto; }
+.container-pad { padding-inline: clamp(16px, 3.333vw, 48px); }
+.hairline { border: 1px solid var(--border); }
+.btn-primary {
+  min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+  padding: 10px 24px; border: 1px solid var(--charcoal); border-radius: 2px;
+  background: var(--charcoal); color: white; text-transform: uppercase;
+  font-size: 12px; font-weight: 600; letter-spacing: .08em;
+}
+.btn-primary:hover { background: var(--deep-mocha); border-color: var(--deep-mocha); }
+.btn-secondary {
+  min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+  padding: 10px 24px; border: 1px solid var(--charcoal); border-radius: 2px;
+  background: white; color: var(--charcoal); text-transform: uppercase;
+  font-size: 12px; font-weight: 600; letter-spacing: .08em;
+}
+.btn-secondary:hover { background: #dfd6ca; }
+.field {
+  width: 100%; min-height: 44px; border: 1px solid var(--border); border-radius: 2px;
+  background: white; color: var(--charcoal); padding: 10px 12px;
+}
+.label { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.status-success { color: #2e5e4e; }
+.status-error { color: #ba1a1a; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
